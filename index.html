@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crown Care Membership — The Garden Crown Care Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#21382C;
+    --green-deep:#152219;
+    --green-mid:#2C4837;
+    --ivory:#F6F1E9;
+    --ivory-warm:#FBF7EF;
+    --ivory-deep:#EDE5D6;
+    --gold:#BE9E5E;
+    --gold-soft:#D8C08A;
+    --gold-deep:#9C7C40;
+    --blush:#CDA093;
+    --ink:#1E2A22;
+    --ink-soft:#4F5D52;
+    --on-green:#EDE6D8;
+    --on-green-soft:#BFCAB8;
+    --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans:'Mulish', system-ui, -apple-system, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:clamp(1rem,0.96rem + 0.2vw,1.09rem);
+    line-height:1.68;
+    color:var(--ink);
+    background:var(--ivory);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold-soft);color:var(--green-deep);}
+
+  p{margin:0 0 1.15em;}
+  strong{font-weight:600;}
+  em{font-style:normal;}
+
+  /* ---------- layout ---------- */
+  section{width:100%;}
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:clamp(60px,9vw,116px) 26px;
+  }
+  .center{text-align:center;}
+  .measure{max-width:52ch;margin-left:auto;margin-right:auto;}
+
+  .light{background:var(--ivory);color:var(--ink);}
+  .light.soft{background:var(--ivory-warm);}
+  .light.muted{background:var(--ivory-deep);}
+  .dark{background:var(--green);color:var(--on-green);}
+  .deep{background:var(--green-deep);color:var(--on-green);}
+
+  /* ---------- type ---------- */
+  h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;}
+  h1{
+    font-size:clamp(2.6rem,2rem + 3.2vw,4.4rem);
+    line-height:1.04;
+    letter-spacing:-0.015em;
+    margin-bottom:0.35em;
+  }
+  h2{
+    font-size:clamp(1.85rem,1.5rem + 1.7vw,2.75rem);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin-bottom:0.7em;
+  }
+  h3{
+    font-size:1.16rem;
+    line-height:1.3;
+    margin-bottom:0.25em;
+    color:var(--ink);
+  }
+  .dark h3,.deep h3{color:var(--on-green);}
+
+  .subhead{
+    font-family:var(--serif);
+    font-size:clamp(1.15rem,1.05rem + 0.5vw,1.45rem);
+    color:var(--gold-soft);
+    margin:0 0 1.4em;
+    letter-spacing:0.005em;
+  }
+  .lead{
+    font-family:var(--serif);
+    font-size:clamp(1.2rem,1.1rem + 0.55vw,1.5rem);
+    line-height:1.45;
+    color:var(--ink);
+  }
+  .dark .lead,.deep .lead{color:var(--on-green);}
+  .lead-serif{
+    font-family:var(--serif);
+    font-size:clamp(1.55rem,1.25rem + 1.5vw,2.35rem);
+    line-height:1.28;
+    color:var(--ink);
+    margin-bottom:1em;
+  }
+  .lead-serif .break{display:block;color:var(--gold-deep);}
+  .section-intro{
+    font-family:var(--serif);
+    font-size:1.2rem;
+    color:var(--ink-soft);
+    margin-bottom:2.2em;
+  }
+  .dark .section-intro,.deep .section-intro{color:var(--on-green-soft);}
+
+  /* ---------- motifs ---------- */
+  .emblem{width:82px;height:82px;color:var(--gold);margin:0 auto 1.6em;display:block;}
+  .leaf{width:17px;height:17px;color:var(--gold);flex:none;}
+  .rule{width:54px;height:1px;background:var(--gold);opacity:0.75;margin:2.4em auto;border:0;}
+  .footer-leaf{width:22px;height:22px;color:var(--gold);margin:0 auto 1.3em;display:block;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-block;
+    font-family:var(--sans);
+    font-weight:600;
+    font-size:0.95rem;
+    letter-spacing:0.02em;
+    line-height:1;
+    padding:17px 36px;
+    border-radius:2px;
+    text-decoration:none;
+    background:var(--gold);
+    color:var(--green-deep);
+    border:1px solid var(--gold);
+    transition:background .25s ease, border-color .25s ease, color .25s ease;
+    margin-top:0.6em;
+  }
+  .btn:hover{background:var(--gold-deep);border-color:var(--gold-deep);color:var(--ivory-warm);}
+  .btn.ghost{
+    background:transparent;
+    color:var(--gold-deep);
+    border:1px solid var(--gold);
+  }
+  .light .btn.ghost{color:var(--green);border-color:var(--green-mid);}
+  .light .btn.ghost:hover{background:var(--green);color:var(--ivory-warm);border-color:var(--green);}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;}
+
+  /* ---------- hero ---------- */
+  .hero-wrap{padding-top:clamp(72px,11vw,140px);padding-bottom:clamp(72px,11vw,140px);text-align:center;}
+  .hero-wrap .lead{max-width:34ch;margin:0 auto 1.1em;}
+  .hero-wrap p:not(.lead):not(.subhead){max-width:48ch;margin-left:auto;margin-right:auto;color:var(--on-green-soft);}
+
+  /* ---------- practice includes ---------- */
+  .includes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 52px;}
+  .includes li{display:flex;gap:15px;align-items:flex-start;}
+  .includes .leaf{margin-top:6px;}
+  .includes p{margin:0;color:var(--ink-soft);font-size:0.99rem;line-height:1.55;}
+
+  /* ---------- style menu ---------- */
+  .styles{
+    font-family:var(--serif);
+    font-size:clamp(1.2rem,1.05rem + 0.9vw,1.65rem);
+    line-height:1.85;
+    color:var(--gold-soft);
+    max-width:32ch;
+    margin:0.6em auto 1.3em;
+  }
+  .note{color:var(--on-green-soft);font-weight:600;}
+  .dark p{color:var(--on-green);}
+  .dark .measure p{color:var(--on-green);}
+
+  /* ---------- founding offer ---------- */
+  .offer{
+    max-width:560px;
+    margin:1em auto 0;
+    background:var(--ivory-warm);
+    border:1px solid var(--gold);
+    border-radius:3px;
+    padding:clamp(34px,6vw,58px) clamp(26px,5vw,52px);
+    text-align:center;
+  }
+  .price{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-bottom:0.4em;}
+  .price .amount{font-family:var(--serif);font-size:clamp(3.2rem,2.4rem + 4vw,4.8rem);font-weight:500;color:var(--green);line-height:1;}
+  .price .per{font-family:var(--sans);font-size:1.15rem;color:var(--ink-soft);}
+  .offer .spots{font-weight:600;color:var(--gold-deep);letter-spacing:0.01em;margin-bottom:1.4em;}
+  .offer p{color:var(--ink-soft);font-size:1rem;}
+  .offer .save{font-family:var(--serif);font-size:1.3rem;color:var(--green);line-height:1.35;margin:1.1em auto 0.6em;max-width:30ch;}
+  .offer .urgent{color:var(--ink);font-size:0.95rem;margin-bottom:1.6em;}
+  .offer strong{color:var(--ink);}
+
+  /* ---------- the cycle ---------- */
+  .cycle{margin:1.6em auto;max-width:40ch;}
+  .cycle p{color:var(--on-green-soft);margin-bottom:0.75em;}
+  .turn{font-family:var(--serif);font-size:clamp(1.5rem,1.2rem + 1.3vw,2.1rem);color:var(--on-green);margin:0.4em 0;}
+  .soft-list{list-style:none;margin:1.4em auto;padding:0;max-width:40ch;}
+  .soft-list li{color:var(--on-green-soft);margin-bottom:0.55em;font-size:1.05rem;}
+
+  /* ---------- qualifiers ---------- */
+  .qualifiers{list-style:none;margin:0 0 2em;padding:0;}
+  .qualifiers li{display:flex;gap:15px;align-items:flex-start;margin-bottom:1.15em;line-height:1.55;}
+  .qualifiers .leaf{margin-top:5px;}
+  .closing-line{font-family:var(--serif);font-size:clamp(1.35rem,1.15rem + 1vw,1.85rem);color:var(--ink);margin-top:0.6em;}
+
+  /* ---------- commitment ---------- */
+  .muted h2{color:var(--ink);}
+  .muted p{color:var(--ink-soft);font-size:0.98rem;line-height:1.65;margin-bottom:0.9em;}
+
+  /* ---------- closing ---------- */
+  .closing-h{font-size:clamp(2rem,1.6rem + 2.3vw,3.2rem);line-height:1.12;max-width:16ch;margin:0 auto 1em;}
+  .kicker{font-family:var(--serif);font-size:1.2rem;color:var(--gold-soft);margin-bottom:0.15em;}
+  .price-lite{font-family:var(--serif);font-size:clamp(2rem,1.6rem + 1.6vw,2.8rem);color:var(--on-green);margin-bottom:1.2em;}
+  .recap{list-style:none;margin:0 auto 1.6em;padding:0;max-width:36ch;}
+  .recap li{color:var(--on-green-soft);margin-bottom:0.5em;line-height:1.45;}
+  .closing .spots{font-weight:600;color:var(--gold-soft);margin-bottom:0.5em;}
+  .ready{font-family:var(--serif);font-size:1.3rem;color:var(--on-green);margin-bottom:1em;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--green-deep);color:var(--on-green);text-align:center;padding:clamp(56px,8vw,96px) 26px;}
+  footer .studio{font-family:var(--serif);font-size:1.5rem;color:var(--on-green);margin-bottom:0.2em;}
+  footer .tag{font-family:var(--serif);font-style:normal;font-size:1.05rem;color:var(--gold-soft);letter-spacing:0.01em;margin:0;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:620px){
+    .includes{grid-template-columns:1fr;gap:26px;}
+  }
+
+  /* ---------- motion (single, gentle hero reveal) ---------- */
+  @keyframes rise{to{opacity:1;transform:none;}}
+  .hero-wrap > *{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.22,.61,.36,1) forwards;}
+  .hero-wrap > *:nth-child(1){animation-delay:.05s;}
+  .hero-wrap > *:nth-child(2){animation-delay:.16s;}
+  .hero-wrap > *:nth-child(3){animation-delay:.27s;}
+  .hero-wrap > *:nth-child(4){animation-delay:.38s;}
+  .hero-wrap > *:nth-child(5){animation-delay:.49s;}
+  .hero-wrap > *:nth-child(6){animation-delay:.60s;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .hero-wrap > *{opacity:1;transform:none;animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- botanical motifs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 24 24">
+    <path d="M12 22 C6 17 6 8 12 2 C18 8 18 17 12 22 Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M12 20 L12 5" fill="none" stroke="currentColor" stroke-width="1"/>
+  </symbol>
+  <symbol id="crown" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 92 L50 84"/>
+      <g><path d="M50 86 C40 68 40 40 50 20 C60 40 60 68 50 86 Z"/><path d="M50 82 L50 30"/></g>
+      <g transform="rotate(-30 50 86)"><path d="M50 86 C40 68 40 40 50 20 C60 40 60 68 50 86 Z"/><path d="M50 82 L50 30"/></g>
+      <g transform="rotate(30 50 86)"><path d="M50 86 C40 68 40 40 50 20 C60 40 60 68 50 86 Z"/><path d="M50 82 L50 30"/></g>
+      <g transform="rotate(-57 50 86)"><path d="M50 86 C45 76 45 60 50 48 C55 60 55 76 50 86 Z"/></g>
+      <g transform="rotate(57 50 86)"><path d="M50 86 C45 76 45 60 50 48 C55 60 55 76 50 86 Z"/></g>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ HERO ============ -->
+<section class="deep">
+  <div class="wrap hero-wrap">
+    <svg class="emblem" aria-hidden="true"><use href="#crown"/></svg>
+    <h1>Stop starting over with your hair.</h1>
+    <p class="subhead">Meet the Crown Care Membership</p>
+    <p class="lead">Healthy hair isn't built in one appointment. It's built through consistency.</p>
+    <p>The Crown Care Membership was created for clients who are ready to stop guessing, stop jumping from routine to routine, and finally have a professional partner in the health of their hair.</p>
+    <a class="btn" href="https://thegardencrowncare.glossgenius.com/shop/memberships/10039-7a9c597f-278e-47f9-83f1-6701336734ea" target="_blank" rel="noopener">Become a Founding Crown Member</a>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="light">
+  <div class="wrap center measure">
+    <p class="lead-serif">At The Garden, we don't just want to style your crown.<span class="break">We want to know it.</span></p>
+    <p>How it responds to moisture. When it needs strengthening. When your ends need attention. Which styles support your goals. What's working at home—and what needs to change.</p>
+    <p class="lead">Together, we're creating a practice around your hair.</p>
+  </div>
+</section>
+
+<!-- ============ YOUR CROWN CARE PRACTICE ============ -->
+<section class="light soft">
+  <div class="wrap">
+    <h2 class="center">Your Crown Care Practice</h2>
+    <p class="section-intro center">Every Crown Care Membership includes:</p>
+    <ul class="includes">
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>2 Crown Care Sessions each month</h3><p>Two reserved appointments dedicated to maintaining your crown and keeping you consistent.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>Cleanse + Condition</h3><p>A healthy foundation begins with properly cleansed and conditioned hair.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>Personalized Treatments</h3><p>Treatments are selected based on what your hair needs—not simply what's trending.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>Maintenance Trims</h3><p>Included as recommended to support healthy ends, shape and length retention.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>Your Crown Style</h3><p>Choose from our Crown Style Menu, with styling up to medium sizing included.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>Personalized Crown Care Regimen</h3><p>We'll help establish a routine for what happens between your salon visits, too.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>Crown Care Regimen Card</h3><p>Your personalized guide to maintaining your crown at home.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>New Member Welcome Kit</h3><p>A curated selection of product samples to help you begin your at-home Crown Care practice.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>60-Day Priority Booking</h3><p>Members receive access to our calendar up to 60 days in advance.</p></div></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><div><h3>30-Day Rollover</h3><p>Eligible unused Crown Care Sessions may roll over for up to 30 days.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ THE CROWN STYLE MENU ============ -->
+<section class="dark">
+  <div class="wrap center">
+    <h2>The Crown Style Menu</h2>
+    <p class="section-intro">Your Crown Care Session can include:</p>
+    <p class="styles">Wash &amp; Go • Silk Press • Two-Strand Twists • Flat Twists • Cornrows • Coils • Simple Updos • Protective Styles</p>
+    <p>Styles up to medium sizing are included.</p>
+    <p class="note">Small sizing: +$30</p>
+    <hr class="rule">
+    <div class="measure">
+      <p>Each Crown Care Session reserves up to 2 hours. Your stylist will recommend styles that can reasonably be completed within your session based on your hair's length, density, condition and current needs.</p>
+      <p>Need more time? Simply book the Extra Time Add-On, charged in 15-minute increments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDING CROWN MEMBERSHIP ============ -->
+<section class="light">
+  <div class="wrap center">
+    <h2>Founding Crown Membership</h2>
+    <div class="offer">
+      <div class="price"><span class="amount">$275</span><span class="per">/month</span></div>
+      <p class="spots">There are currently only 18 spots remaining.</p>
+      <p>We're reopening a limited number of our Founding Crown Memberships.</p>
+      <p>Founding Crown Members receive everything included in Crown Care for: <strong>$275/month — locked in.</strong></p>
+      <p>The standard Crown Care Membership rate is $325/month.</p>
+      <p>As long as your Founding Membership remains continuously active, your $275 rate stays yours—even if Crown Care pricing increases in the future.</p>
+      <p class="save">That's a savings of $600 every year compared with the standard membership rate.</p>
+      <p class="urgent">Once the remaining Founding Crown Memberships are claimed, they're gone.</p>
+      <a class="btn" href="https://thegardencrowncare.glossgenius.com/shop/memberships/10039-7a9c597f-278e-47f9-83f1-6701336734ea" target="_blank" rel="noopener">Become a Founding Crown Member</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOT READY FOR MEMBERSHIP ============ -->
+<section class="light soft">
+  <div class="wrap center measure">
+    <h2>Not Ready for Membership?</h2>
+    <p>You can still experience Crown Care.</p>
+    <p>Our standalone Crown Care Sessions give you the same intentional approach to cleansing, conditioning, treatment, maintenance and styling without a monthly membership.</p>
+    <p>Choose a New Client Crown Care Session if this is your first visit, or a Returning Crown Care Session if we've cared for your crown before.</p>
+    <a class="btn ghost" href="https://thegardencrowncare.glossgenius.com/services" target="_blank" rel="noopener">Book a Crown Care Session</a>
+  </div>
+</section>
+
+<!-- ============ EMERGENCY CARE / THE CYCLE ============ -->
+<section class="dark">
+  <div class="wrap center measure">
+    <h2>Your Hair Deserves More Than Emergency Care.</h2>
+    <p>Maybe you know the cycle.</p>
+    <div class="cycle">
+      <p>You wait until your hair feels dry.</p>
+      <p>Your ends need attention.</p>
+      <p>You aren't sure which products are actually working.</p>
+      <p>You protective-style it for a while.</p>
+      <p>You take it down…and realize you don't know what to do next.</p>
+    </div>
+    <p class="turn">Then we start over.</p>
+    <hr class="rule">
+    <p class="lead">Crown Care is designed to interrupt that cycle.</p>
+    <p>Instead of waiting until something feels wrong, we're creating consistency before there's a problem.</p>
+    <ul class="soft-list">
+      <li>We're cleansing regularly.</li>
+      <li>Treating intentionally.</li>
+      <li>Maintaining your ends.</li>
+      <li>Choosing styles with your goals in mind.</li>
+      <li>Adjusting your home regimen as your hair changes.</li>
+    </ul>
+    <p class="lead">And actually giving your crown enough consistency to see what it can do.</p>
+  </div>
+</section>
+
+<!-- ============ THIS IS FOR YOU IF ============ -->
+<section class="light">
+  <div class="wrap">
+    <h2 class="center">This Is for You If…</h2>
+    <ul class="qualifiers measure">
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><span>You want healthier natural hair but struggle with consistency.</span></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><span>You want a professional to help guide your regimen instead of figuring everything out alone.</span></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><span>You enjoy changing your natural hairstyles without sacrificing your hair goals.</span></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><span>You want treatments and trims incorporated into your routine instead of waiting until there's a problem.</span></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><span>You want salon appointments already built into your schedule.</span></li>
+      <li><svg class="leaf" aria-hidden="true"><use href="#leaf"/></svg><span>Or maybe you're simply ready to make caring for your crown a priority.</span></li>
+    </ul>
+    <p class="closing-line center">You don't have to do it alone.</p>
+  </div>
+</section>
+
+<!-- ============ THE COMMITMENT ============ -->
+<section class="light muted">
+  <div class="wrap measure">
+    <h2 class="center">The Commitment</h2>
+    <p>Crown Care begins with an initial 3-month commitment because healthy-hair practices take consistency.</p>
+    <p>After your first three months, your membership continues month-to-month and may be canceled at any time.</p>
+    <p>Memberships are individual and non-transferable.</p>
+    <p>Members receive 60-day priority booking and eligible unused sessions may roll over for up to 30 days.</p>
+    <p>Late cancellations and no-shows forfeit the scheduled session.</p>
+    <p>Full membership policies are provided during enrollment.</p>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="deep closing">
+  <div class="wrap center">
+    <svg class="emblem" aria-hidden="true"><use href="#crown"/></svg>
+    <h2 class="closing-h">Let's see what your crown can do when we stop starting over.</h2>
+    <p class="kicker">Founding Crown Membership</p>
+    <p class="price-lite">$275/month</p>
+    <ul class="recap">
+      <li>2 Crown Care Sessions each month.</li>
+      <li>Personalized treatments + maintenance.</li>
+      <li>Styling up to medium.</li>
+      <li>A regimen built around your crown.</li>
+      <li>60-day priority booking.</li>
+      <li>Your Founding rate locked while continuously active.</li>
+    </ul>
+    <p class="spots">18 Founding Memberships remain.</p>
+    <p class="ready">Ready to build your Crown Care practice?</p>
+    <a class="btn" href="https://thegardencrowncare.glossgenius.com/shop/memberships/10039-7a9c597f-278e-47f9-83f1-6701336734ea" target="_blank" rel="noopener">Claim Your Founding Crown Membership</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <svg class="footer-leaf" aria-hidden="true"><use href="#leaf"/></svg>
+  <p class="studio">The Garden Crown Care Studio</p>
+  <p class="tag">A Sanctuary Where Beauty Blooms.</p>
+</footer>
+
+</body>
+</html>
